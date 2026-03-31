@@ -1,3 +1,5 @@
+import AdminProfile from "./pages/AdminProfile";  
+import SuperAdminProfile from "./pages/SuperAdminProfile";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import IncidentsFilterView from "./pages/IncidentsFilterView";
 
@@ -28,6 +30,8 @@ function App() {
     </ProtectedRoute>
   }
   />
+  <Route path="/admin/profile" element={<AdminProfile />} />
+  <Route path="/super-admin/profile" element={<SuperAdminProfile />} />
         {/* Default route */}
         <Route path="/" element={<Navigate to="/login" />} />
 

@@ -42,7 +42,7 @@ function Analytics() {
 
           <div className="stats-grid">
             <div className="stat-card total">
-              <div className="stat-icon">📋</div>
+              
               <div className="stat-content">
                 <div className="stat-number">{data.overview.total}</div>
                 <div className="stat-label">Total Complaints</div>
@@ -50,7 +50,7 @@ function Analytics() {
             </div>
 
             <div className="stat-card pending">
-              <div className="stat-icon">⏳</div>
+             
               <div className="stat-content">
                 <div className="stat-number">{data.overview.pending}</div>
                 <div className="stat-label">Pending</div>
@@ -58,7 +58,7 @@ function Analytics() {
             </div>
 
             <div className="stat-card progress">
-              <div className="stat-icon">🔄</div>
+            
               <div className="stat-content">
                 <div className="stat-number">{data.overview.in_progress}</div>
                 <div className="stat-label">In Progress</div>
@@ -66,7 +66,7 @@ function Analytics() {
             </div>
 
             <div className="stat-card resolved">
-              <div className="stat-icon">✅</div>
+           
               <div className="stat-content">
                 <div className="stat-number">{data.overview.resolved}</div>
                 <div className="stat-label">Resolved</div>

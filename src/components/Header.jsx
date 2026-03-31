@@ -1,8 +1,20 @@
-function Header({ department }) {
+import { useNavigate } from "react-router-dom";
+
+function Header({ department, toggleSidebar }) {
+  const navigate = useNavigate();
   const logout = () => {
     localStorage.clear();
     window.location.href = "/login";
   };
+
+  const goToProfile = () => {
+    if (department) {
+      navigate("/admin/profile");
+    } else {
+      navigate("/super-admin/profile");
+    }
+  }; 
+
   return (
     <div
       style={{
@@ -15,7 +27,24 @@ function Header({ department }) {
         boxSizing: "border-box",
       }}
     >
-      {/* LEFT */}
+      {/* ☰ Toggle INSIDE header */}
+      <button
+        onClick={toggleSidebar}
+        style={{
+          fontSize: "20px",
+          marginRight: "15px",
+          padding: "6px 10px",
+          background: "#334155",
+          color: "white",
+          border: "none",
+          borderRadius: "6px",
+          cursor: "pointer",
+        }}
+      >
+        ☰
+      </button>
+
+      {/* TITLE */}
       <h2 style={{ margin: 0 }}>
         {department ? `Admin Panel – ${department}` : "Super Admin Panel"}
       </h2>
@@ -28,7 +57,7 @@ function Header({ department }) {
           gap: "12px",
         }}
       >
-        <button>Profile</button>
+         <button onClick={goToProfile}>Profile</button>
         <button>Settings</button>
         <button onClick={logout}>Logout</button>
       </div>

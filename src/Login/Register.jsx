@@ -105,7 +105,8 @@ function RegisterAdmin() {
   };
 
   return (
-        <>
+    <>
+      {/* Top bar — unchanged class names */}
       <div className="sr-topbar">
         <button
           className="sr-back-btn"
@@ -115,186 +116,212 @@ function RegisterAdmin() {
         </button>
       </div>
 
-    <div
-      style={{
-        padding: "40px",
-        backgroundColor: "#f4f6f9",
+      <div style={{
+        padding: "24px",
+        backgroundColor: "#f1f5f9",
         minHeight: "100vh",
-      }}
-    >
-      {/* Register Form */}
-      <div
-        style={{
-          backgroundColor: "white",
-          padding: "30px",
-          borderRadius: "12px",
-          maxWidth: "500px",
-          marginBottom: "30px",
-          boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
-        }}
-      >
-        <h2 style={{ marginBottom: "20px", color: "#1e293b" }}>
-          Register Department Admin
-        </h2>
+        fontFamily: "'Segoe UI', sans-serif",
+      }}>
 
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            value={formData.name}
-            required
-            onChange={handleChange}
-            style={inputStyle}
-          />
+        {/* ── Register Form Card ── */}
+        <div style={{
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: "8px",
+          padding: "24px",
+          maxWidth: "460px",
+          marginBottom: "24px",
+        }}>
+          <h2 style={{
+            margin: "0 0 4px 0",
+            fontSize: "15px",
+            fontWeight: 700,
+            color: "#1e293b",
+            paddingBottom: "10px",
+            borderBottom: "2px solid #3b82f6",
+            display: "inline-block",
+          }}>
+            Register Department Admin
+          </h2>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={formData.email}
-            required
-            onChange={handleChange}
-            style={inputStyle}
-          />
+          <form onSubmit={handleSubmit} style={{ marginTop: "18px" }}>
+            <input
+              type="text"
+              name="name"
+              placeholder="Name"
+              value={formData.name}
+              required
+              onChange={handleChange}
+              style={inputStyle}
+            />
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={formData.password}
-            required
-            onChange={handleChange}
-            style={inputStyle}
-          />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              value={formData.email}
+              required
+              onChange={handleChange}
+              style={inputStyle}
+            />
 
-          <select
-            name="role"
-            value={formData.role}
-            onChange={handleChange}
-            style={inputStyle}
-            required
-          >
-            <option value="">Select Role</option>
-            <option value="DEPARTMENT_ADMIN">DEPARTMENT_ADMIN</option>
-          </select>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={formData.password}
+              required
+              onChange={handleChange}
+              style={inputStyle}
+            />
 
-          <input
-            type="text"
-            name="department"
-            placeholder="Department Name"
-            value={formData.department}
-            required
-            onChange={handleChange}
-            style={inputStyle}
-          />
+            <select
+              name="role"
+              value={formData.role}
+              onChange={handleChange}
+              style={inputStyle}
+              required
+            >
+              <option value="">Select Role</option>
+              <option value="DEPARTMENT_ADMIN">DEPARTMENT_ADMIN</option>
+            </select>
 
-          <button type="submit" style={submitStyle}>
-            Register Admin
-          </button>
-        </form>
-      </div>
+            <input
+              type="text"
+              name="department"
+              placeholder="Department Name"
+              value={formData.department}
+              required
+              onChange={handleChange}
+              style={inputStyle}
+            />
 
-      {/* Admins Table */}
-      <div
-        style={{
-          backgroundColor: "white",
-          padding: "30px",
-          borderRadius: "12px",
-          boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
-        }}
-      >
-        <h2 style={{ marginBottom: "20px", color: "#1e293b" }}>
-          Registered Admins
-        </h2>
+            <button type="submit" style={submitStyle}>
+              Register Admin
+            </button>
+          </form>
+        </div>
 
-        {loading ? (
-          <p>Loading admins...</p>
-        ) : (
-          <div style={{ overflowX: "auto" }}>
-            <table style={tableStyle}>
-              <thead>
-                <tr style={{ backgroundColor: "#f8f9fb" }}>
-                  <th style={thStyle}>Name</th>
-                  <th style={thStyle}>Department</th>
-                  <th style={thStyle}>Role</th>
-                  <th style={thStyle}>Status</th>
-                  <th style={thStyle}>Registered On</th>
-                </tr>
-              </thead>
+        {/* ── Registered Admins Table Card ── */}
+        <div style={{
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: "8px",
+          padding: "24px",
+        }}>
+          <h2 style={{
+            margin: "0 0 4px 0",
+            fontSize: "15px",
+            fontWeight: 700,
+            color: "#1e293b",
+            paddingBottom: "10px",
+            borderBottom: "2px solid #3b82f6",
+            display: "inline-block",
+            marginBottom: "16px",
+          }}>
+            Registered Admins
+          </h2>
 
-              <tbody>
-                {adminsList.length > 0 ? (
-                  adminsList.map((admin) => (
-                    <tr key={admin.admin_id}>
-                      <td style={tdStyle}>{admin.full_name}</td>
-                      <td style={tdStyle}>{admin.department_id || "N/A"}</td>
-                      <td style={tdStyle}>{admin.role}</td>
-                      <td style={tdStyle}>
-                        {admin.is_active ? "Active" : "Inactive"}
-                      </td>
-                      <td style={tdStyle}>{formatDate(admin.created_at)}</td>
-                    </tr>
-                  ))
-                ) : (
+          {loading ? (
+            <p style={{ color: "#64748b", fontSize: "13px" }}>Loading admins…</p>
+          ) : (
+            <div style={{ overflowX: "auto" }}>
+              <table style={tableStyle}>
+                <thead>
                   <tr>
-                    <td
-                      colSpan="5"
-                      style={{ textAlign: "center", padding: "20px" }}
-                    >
-                      No admins registered yet
-                    </td>
+                    {["Name", "Department", "Role", "Status", "Registered On"].map((h) => (
+                      <th key={h} style={thStyle}>{h}</th>
+                    ))}
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {adminsList.length > 0 ? (
+                    adminsList.map((admin, i) => (
+                      <tr key={admin.admin_id} style={{
+                        background: i % 2 === 0 ? "#ffffff" : "#f8fafc",
+                        borderBottom: "1px solid #e2e8f0",
+                      }}>
+                        <td style={tdStyle}>{admin.full_name}</td>
+                        <td style={tdStyle}>{admin.department_id || "N/A"}</td>
+                        <td style={tdStyle}>{admin.role}</td>
+                        <td style={tdStyle}>
+                          <span style={{
+                            color: admin.is_active ? "#15803d" : "#b91c1c",
+                            fontWeight: 600,
+                            fontSize: "12px",
+                          }}>
+                            {admin.is_active ? "Active" : "Inactive"}
+                          </span>
+                        </td>
+                        <td style={{ ...tdStyle, color: "#64748b", fontSize: "12px" }}>
+                          {formatDate(admin.created_at)}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="5" style={{ textAlign: "center", padding: "24px", color: "#64748b", fontSize: "13px" }}>
+                        No admins registered yet
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
       </div>
-    </div>
-        </>
+    </>
   );
 }
+
+// ── Style tokens ─────────────────────────────────────────────────────────────
 
 const inputStyle = {
   display: "block",
   width: "100%",
-  padding: "12px",
-  margin: "10px 0",
-  border: "1px solid #ccc",
-  borderRadius: "8px",
-  fontSize: "14px",
+  padding: "8px 10px",
+  margin: "0 0 10px 0",
+  border: "1px solid #e2e8f0",
+  borderRadius: "6px",
+  fontSize: "13px",
+  color: "#1e293b",
+  background: "#ffffff",
+  boxSizing: "border-box",
+  outline: "none",
 };
 
 const submitStyle = {
-  padding: "12px 24px",
-  backgroundColor: "#1976d2",
-  color: "white",
+  padding: "8px 20px",
+  backgroundColor: "#3b82f6",
+  color: "#ffffff",
   border: "none",
-  borderRadius: "8px",
+  borderRadius: "6px",
   cursor: "pointer",
-  fontSize: "14px",
-  fontWeight: "500",
-  marginTop: "10px",
+  fontSize: "13px",
+  fontWeight: 600,
+  marginTop: "4px",
 };
 
 const tableStyle = {
   width: "100%",
   borderCollapse: "collapse",
+  fontSize: "13px",
 };
 
 const thStyle = {
-  padding: "14px",
+  padding: "10px 14px",
   textAlign: "left",
-  fontWeight: "600",
-  borderBottom: "2px solid #ddd",
+  fontWeight: 600,
+  background: "#1e293b",
+  color: "#ffffff",
+  whiteSpace: "nowrap",
 };
 
 const tdStyle = {
-  padding: "14px",
-  borderBottom: "1px solid #eee",
+  padding: "10px 14px",
+  color: "#1e293b",
 };
-
-tdStyle.color = "#1e293b";
 
 export default RegisterAdmin;

@@ -51,7 +51,7 @@ function SuperAdminDashboard() {
           onClick={() => navigate("/super-admin/incidents")}
           style={{ cursor: "pointer" }}
           >
-            <h3>📋 View Complaints</h3>
+            <h3>View Complaints</h3>
             <p>Filter and view all citizen complaints</p>
             </div>
         </div>
